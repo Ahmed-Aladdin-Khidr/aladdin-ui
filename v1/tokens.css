@@ -1,0 +1,26 @@
+/* aladdin-ui v1 · tokens: colours, type, spacing, shapes, patterns. Extracted from Aladdin Secure (wp-secure). */
+@font-face{font-family:"Cinzel";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cinzel-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Cinzel";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/cinzel-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format("woff2")}
+:root{
+ /* colour */
+ --au-night:#0b0b2b;--au-indigo:#1b1b4d;--au-indigo-2:#2a2370;--au-gold:#e7b54a;--au-gold-2:#f6d58a;--au-gold-ink:#8a5a00;--au-teal:#2dd4bf;--au-teal-ink:#0f766e;
+ --au-parchment:#fbf6ea;--au-sand:#f3ead3;--au-card:#fffdf7;--au-ink:#1c1a3a;--au-muted:#55516f;--au-line:#e8dcc0;--au-on-dark:#e6e3f7;--au-on-dark-2:#cfcbe8;
+ --au-ruby:#be123c;--au-amber:#b45309;--au-emerald:#047857;--au-sapphire:#1d4ed8;
+ /* type */
+ --au-display:"Cinzel",Georgia,serif;--au-sans:"Inter",ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ --au-fs-h1:clamp(2.2rem,5vw,3.8rem);--au-fs-h2:clamp(1.7rem,3.4vw,2.5rem);--au-fs-h3:1.25rem;--au-fs-lead:1.15rem;
+ /* spacing: 4/8 scale */
+ --au-s1:4px;--au-s2:8px;--au-s3:12px;--au-s4:16px;--au-s5:24px;--au-s6:32px;--au-s7:48px;--au-s8:64px;--au-s9:96px;
+ --au-max:1180px;--au-gutter:24px;
+ /* shapes + depth */
+ --au-r:16px;--au-khaima:50% 50% 14px 14px / 30px 30px 14px 14px;
+ --au-sh:0 1px 2px #1c1a3a12,0 18px 40px -22px #1c1a3a55;
+ /* patterns */
+ --au-girih:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23e7b54a' stroke-opacity='.16'%3E%3Cpath d='M40 8l9 23 23 9-23 9-9 23-9-23-23-9 23-9z'/%3E%3Cpath d='M17 17h46v46H17z' transform='rotate(45 40 40)'/%3E%3Cpath d='M0 0l17 17M80 0L63 17M0 80l17-17M80 80L63 63'/%3E%3C/g%3E%3C/svg%3E");
+ --au-mashrabiya:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23e7b54a' stroke-opacity='.35' stroke-width='1.2'%3E%3Cpath d='M24 2 46 24 24 46 2 24z'/%3E%3Ccircle cx='24' cy='24' r='7'/%3E%3Cpath d='M24 2v15M24 31v15M2 24h15M31 24h15'/%3E%3C/g%3E%3C/svg%3E");
+ --au-tent-up:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60V52C300 52 480 40 560 14 580 7 590 0 600 0s20 7 40 14c80 26 260 38 560 38v8z'/%3E%3C/svg%3E");
+ --au-tent-dip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0c300 0 480 14 560 40 20 7 30 12 40 12s20-5 40-12C720 14 900 0 1200 0v60H0z'/%3E%3C/svg%3E");
+}

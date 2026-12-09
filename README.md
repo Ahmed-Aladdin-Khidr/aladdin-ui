@@ -1,0 +1,87 @@
+# aladdin-ui
+
+The shared Aladdin design system for every site on aladdinpop.com: night-sky heroes, khaima (tent) cards, tent dividers, mashrabiya and girih patterns, gold diamond ornaments, the magic carpet, the cursor sparkle and the standard card motion. It was extracted from Aladdin Secure (wp-secure theme).
+
+Demo and docs: https://ui.aladdinpop.com/
+
+## Files (`v1/`)
+| File | What |
+|---|---|
+| `tokens.css` | Colours, type, spacing scale (4/8), shapes, patterns, `@font-face` (self-hosted Cinzel + Inter, `font-display: swap`) |
+| `components.css` | Header, nav, mobile menu, carpet strip, buttons, ornaments, hero, sections + tent dividers, khaima cards, tags, forms, portrait, footer + "More from Aladdin", back-to-top, entrances, cursor |
+| `motion.js` | Entrances (IntersectionObserver, once), card 3D tilt, lamp-rub buttons, sparkle trail, header shadow, back to top. ~3 KB, no dependencies |
+| `sprite.svg` | Icons and ornaments as `<symbol>`s: lamp, carpet, lantern, crescent, shield, key, scan, code, cart, globe, gauge, wrench, sparkles, arrow, external, menu, github, linkedin |
+| `lamp-shield.svg`, `cursor*.svg`, `fonts/` | Mark, cursors, fonts (OFL licences included) |
+
+All classes are prefixed `au-` and all tokens `--au-`. Motion uses only transform/opacity/translate; at rest every element is `transform: none`. `prefers-reduced-motion` turns every loop and entrance off; touch devices get no tilt and no custom cursor.
+
+## Versioning
+Semver. `/v1/` is the major line and is served with `Cache-Control: immutable, 1 year`. Fixes and additions inside v1 must stay backwards compatible; a breaking change ships as `/v2/` next to `/v1/`. Release notes in CHANGELOG.md; tag each release (`git tag v1.0.0`).
+
+Deploy: `npm run deploy` (Cloudflare Pages project `aladdin-ui`, custom domain ui.aladdinpop.com).
+
+## Use it
+
+### Plain HTML
+```html
+<link rel="preload" href="https://ui.aladdinpop.com/v1/fonts/cinzel-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://ui.aladdinpop.com/v1/tokens.css">
+<link rel="stylesheet" href="https://ui.aladdinpop.com/v1/components.css">
+<script defer src="https://ui.aladdinpop.com/v1/motion.js"></script>
+```
+
+### WordPress (theme functions.php or an mu-plugin)
+```php
+add_action( 'wp_enqueue_scripts', function () {
+	$base = 'https://ui.aladdinpop.com/v1/';
+	wp_enqueue_style( 'aladdin-ui-tokens', $base . 'tokens.css', array(), null );
+	wp_enqueue_style( 'aladdin-ui', $base . 'components.css', array( 'aladdin-ui-tokens' ), null );
+	wp_enqueue_script( 'aladdin-ui-motion', $base . 'motion.js', array(), null, array( 'strategy' => 'defer', 'in_footer' => true ) );
+} );
+```
+Site CSS then only adds page layout (enqueue it with `aladdin-ui` as a dependency).
+
+### Next.js (App Router)
+In `app/layout.tsx`:
+```tsx
+<head>
+  <link rel="stylesheet" href="https://ui.aladdinpop.com/v1/tokens.css" />
+  <link rel="stylesheet" href="https://ui.aladdinpop.com/v1/components.css" />
+</head>
+...
+<Script src="https://ui.aladdinpop.com/v1/motion.js" strategy="afterInteractive" />
+```
+Or vendor a pinned copy (`npm i github:Ahmed-Aladdin-Khidr/aladdin-ui#v1.0.0`, then copy `node_modules/aladdin-ui/v1` to `public/aladdin-ui/v1` in a prebuild step) for same-origin fonts and no extra DNS lookup. The portfolio does this.
+
+### Sprites
+Browsers do not allow `<use href>` across origins. Inline `sprite.svg` once at the top of `<body>` (server-side include, or the vendored copy), then `<svg><use href="#carpet"/></svg>`.
+
+## Building blocks (cheat sheet)
+- Header: `.au-header > .au-wrap.au-header-in` with `.au-logo`, `.au-nav` (`aria-current="page"` = khaima pill), mobile `details.au-menu`, and `.au-carpet-band`.
+- Hero: `.au-hero` + `.au-stars`, `.au-stars.s2`, `.au-moon`, `.au-tent-bottom`; text `.au-kicker`, `.au-gt`, `.au-lead`; `.au-glass`, `.au-chip`, `.au-gem.{ruby|amber|emerald|sapphire|gold}`, `.au-halo`, `.au-carpet-fly`, `.au-smoke` (SVG stroke).
+- Sections: `.au-sec` (+ `--sand`, `--night`) with `.au-arch` for the tent divider; `.au-sec-title`, `.au-orn > i`, `.au-sep`.
+- Cards: `.au-grid > .au-card` (+ `--dark`), `.au-ico`, `.au-media`, `.au-tags`, `.au-card-foot`. Add `data-qa-group`/`data-qa-card` for the design QA scan.
+- Buttons: `.au-btn` (tent peak), `.au-btn--ghost` (+ `.is-light` on light backgrounds), `.au-btn--sm`.
+- Forms: `.au-form > .au-field` (label + input/textarea), honeypot `.au-hp`, `.au-status.is-ok|is-err`.
+- Footer: `.au-footer > .au-band`, `.au-foot-grid`, `.au-more` ("More from Aladdin"), `.au-built`.
+- Motion: add `data-m="smoke|carpet|summon"` to any element; cards, section titles and forms get it automatically. `window.auBurst(x, y, n, spread)` fires a sparkle burst.
+
+## Migration notes (not done yet; steps only)
+**wp-secure (Aladdin Secure theme)**
+1. Enqueue tokens/components/motion as above; keep style.css only for page layout and scanner-specific parts.
+2. Rename classes in templates, patterns and bin/seed.php: `wps-hero`→`au-hero`, `wps-card`→`au-card`, `wps-plans`→`au-grid`, `wps-orn`→`au-orn`, `wps-arch-top`→`au-arch`, `wps-kicker`/`wps-gt`/`wps-lead`/`wps-glass`/`wps-chip`/`wps-gem` → `au-*`, `wp-block-button__link` gets `au-btn`.
+3. Delete the ported blocks from style.css (tokens, header, buttons, ornaments, hero, khaima, carpet, card motion, cursor) and assets/js/site.js + motion.js; keep the FAQ genie search.
+4. Re-run the design QA scan + Lighthouse; compare screenshots.
+
+**booking (BookWell / Bright Smile, WordPress Playground)**
+1. Add the enqueue snippet to the demo mu-plugin in the blueprint.
+2. Wrap the booking form in `.au-form`, cards in `.au-grid > .au-card`, buttons `.au-btn`; keep the site's own palette by overriding `--au-*` tokens in its CSS if it should not look like Secure.
+3. QA scan + Lighthouse.
+
+**bloom (Bloom & Root, InfinityFree)**
+1. Enqueue from the theme (InfinityFree allows external CSS); FTP upload stays with Ahmed.
+2. Override `--au-gold`/`--au-teal`/`--au-night` with the plant palette, then swap shop cards and buttons to `au-` classes.
+3. QA scan + Lighthouse.
+
+## License
+Code MIT. Fonts: SIL Open Font License (see `v1/fonts/OFL-*.txt`).

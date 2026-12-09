@@ -1,0 +1,15 @@
+{
+  "name": "aladdin-ui",
+  "version": "1.0.0",
+  "description": "Shared Aladdin design system for every aladdinpop.com site: tokens, components, motion, sprites, fonts.",
+  "license": "MIT",
+  "files": ["v1"],
+  "exports": {
+    "./tokens.css": "./v1/tokens.css",
+    "./components.css": "./v1/components.css",
+    "./motion.js": "./v1/motion.js",
+    "./sprite.svg": "./v1/sprite.svg"
+  },
+  "repository": "github:Ahmed-Aladdin-Khidr/aladdin-ui",
+  "scripts": { "deploy": "npx wrangler pages deploy . --project-name aladdin-ui --branch main" }
+}
