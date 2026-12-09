@@ -7,7 +7,7 @@ Demo and docs: https://ui.aladdinpop.com/
 ## Files (`v1/`)
 | File | What |
 |---|---|
-| `tokens.css` | Colours, type, spacing scale (4/8), shapes, patterns, `@font-face` (self-hosted Cinzel + Inter, `font-display: swap`) |
+| `tokens.css` | Colours, type, spacing scale (4/8), shapes, patterns, `@font-face` (self-hosted Cinzel + Inter, `font-display: optional`; preload the two you use) |
 | `components.css` | Header, nav, mobile menu, carpet strip, buttons, ornaments, hero, sections + tent dividers, khaima cards, tags, forms, portrait, footer + "More from Aladdin", back-to-top, entrances, cursor |
 | `motion.js` | Entrances (IntersectionObserver, once), card 3D tilt, lamp-rub buttons, sparkle trail, header shadow, back to top. ~3 KB, no dependencies |
 | `sprite.svg` | Icons and ornaments as `<symbol>`s: lamp, carpet, lantern, crescent, shield, key, scan, code, cart, globe, gauge, wrench, sparkles, arrow, external, menu, github, linkedin |

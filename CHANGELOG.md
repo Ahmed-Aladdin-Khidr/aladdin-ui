@@ -9,3 +9,7 @@
 ## 1.0.2 (2026-12-09)
 - Smooth scrolling only for in-page navigation (html:focus-within), so scripted scrolls and test tools jump instantly.
 - _headers: /v1/ cached 7 days + stale-while-revalidate (patches reach sites within a week).
+
+## 1.0.3 (2026-12-09)
+- Fonts use font-display: optional (CLS 0 with the preloads).
+- .au-halo: no blur filter (big main-thread paint cost; the radial gradient is soft already).

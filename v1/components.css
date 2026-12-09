@@ -73,7 +73,7 @@ a{color:var(--au-teal-ink)}
 .au-lead{font-size:var(--au-fs-lead);max-width:36rem}
 .au-glass{background:linear-gradient(160deg,#ffffff1f,#ffffff08);border:1px solid #e7b54a40;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:16px;box-shadow:0 20px 50px -25px #000c}
 .au-chip{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .85rem;font-size:.85rem;color:#ece9fb}
-.au-halo{position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,#2dd4bf33,transparent 60%);filter:blur(10px);animation:au-pulse 6s ease-in-out infinite}
+.au-halo{position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,#2dd4bf33,transparent 65%);animation:au-pulse 6s ease-in-out infinite}
 @keyframes au-pulse{50%{scale:1.08;opacity:.7}}
 .au-carpet-fly{animation:au-fly 7s ease-in-out infinite}
 @keyframes au-fly{0%,100%{translate:0 0}25%{translate:0 -6px}50%{translate:0 -12px}75%{translate:0 -6px}}
