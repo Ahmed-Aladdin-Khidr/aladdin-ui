@@ -1,6 +1,6 @@
 {
   "name": "aladdin-ui",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Shared Aladdin design system for every aladdinpop.com site: tokens, components, motion, sprites, fonts.",
   "license": "MIT",
   "files": ["v1"],

@@ -1,6 +1,7 @@
 /* aladdin-ui v1 · components. Needs tokens.css first. Classes are prefixed au-. Transform/opacity-only motion; rest = transform none. */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html:focus-within{scroll-behavior:smooth}}
 body{margin:0;-webkit-font-smoothing:antialiased;color:var(--au-ink);background:var(--au-parchment);font:400 1rem/1.65 var(--au-sans);overflow-x:clip}
 h1,h2,h3,.au-display{font-family:var(--au-display);letter-spacing:.02em;line-height:1.15;color:var(--au-ink);margin:0 0 .5em}
 h1{font-size:var(--au-fs-h1)}h2{font-size:var(--au-fs-h2)}h3{font-size:var(--au-fs-h3)}

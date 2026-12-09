@@ -16,7 +16,7 @@ Demo and docs: https://ui.aladdinpop.com/
 All classes are prefixed `au-` and all tokens `--au-`. Motion uses only transform/opacity/translate; at rest every element is `transform: none`. `prefers-reduced-motion` turns every loop and entrance off; touch devices get no tilt and no custom cursor.
 
 ## Versioning
-Semver. `/v1/` is the major line and is served with `Cache-Control: immutable, 1 year`. Fixes and additions inside v1 must stay backwards compatible; a breaking change ships as `/v2/` next to `/v1/`. Release notes in CHANGELOG.md; tag each release (`git tag v1.0.0`).
+Semver. `/v1/` is the major line, cached for 7 days (plus stale-while-revalidate), so v1 patches reach every site within a week. Sites that need an exact version vendor a tagged copy (see Next.js below). Fixes and additions inside v1 must stay backwards compatible; a breaking change ships as `/v2/` next to `/v1/`. Release notes in CHANGELOG.md; tag each release (`git tag v1.0.0`).
 
 Deploy: `npm run deploy` (Cloudflare Pages project `aladdin-ui`, custom domain ui.aladdinpop.com).
 

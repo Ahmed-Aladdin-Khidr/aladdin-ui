@@ -5,3 +5,7 @@
 
 ## 1.0.1 (2026-12-09)
 - motion.js: reveal entrances that a fast scroll or jump passed without an IntersectionObserver callback.
+
+## 1.0.2 (2026-12-09)
+- Smooth scrolling only for in-page navigation (html:focus-within), so scripted scrolls and test tools jump instantly.
+- _headers: /v1/ cached 7 days + stale-while-revalidate (patches reach sites within a week).
