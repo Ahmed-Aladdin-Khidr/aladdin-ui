@@ -19,3 +19,6 @@
 
 ## 1.1.0 (2026-12-09)
 - Magic carpet component from Aladdin Secure: .au-carpet-wrap > svg.au-carpet.au-carpet-wave (use #carpet) + .au-wind trail.
+
+## 1.1.1 (2026-12-09)
+- Carpet: glow/shadow as a gradient layer instead of filters (paint cost, Lighthouse TBT).
