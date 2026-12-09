@@ -144,6 +144,7 @@ a{color:var(--au-teal-ink)}
 .au-more{list-style:none;padding:0;margin:0;display:grid;gap:2px}
 .au-more a{display:flex;align-items:center;gap:.55rem;text-decoration:none;min-height:44px}
 .au-more small{color:var(--au-on-dark-2);font-size:.8rem}
+.au-built a,.au-footer p a{text-decoration:underline;text-underline-offset:3px}
 .au-built{border-top:1px solid #ffffff1a;margin-top:var(--au-s6);padding-top:var(--au-s4);font-size:.88rem;display:flex;flex-wrap:wrap;gap:var(--au-s4);justify-content:space-between}
 
 /* ===== back to top carpet ===== */

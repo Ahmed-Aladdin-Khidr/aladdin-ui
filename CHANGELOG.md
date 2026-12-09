@@ -13,3 +13,6 @@
 ## 1.0.3 (2026-12-09)
 - Fonts use font-display: optional (CLS 0 with the preloads).
 - .au-halo: no blur filter (big main-thread paint cost; the radial gradient is soft already).
+
+## 1.0.4 (2026-12-09)
+- Footer links inside text are underlined (Lighthouse link-in-text-block).
