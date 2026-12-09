@@ -175,3 +175,11 @@ html:not(.au-ready) :is(.au-stars,.au-moon,.au-halo,.au-carpet-fly,.au-smoke,.au
 }
 .au-trail{position:fixed;left:0;top:0;width:5px;height:5px;border-radius:50%;pointer-events:none;z-index:9999;background:#f6d58a;box-shadow:0 0 6px #f6d58a,0 0 10px #2dd4bf88;opacity:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* ===== magic carpet (as on Aladdin Secure): woven SVG + fringe from sprite #carpet, wave float, glow, wind trail ===== */
+.au-carpet-wrap{position:relative}
+.au-carpet{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 18px #0008) drop-shadow(0 0 14px #e7b54a44)}
+.au-carpet-wave{animation:au-carpet-wave 7s ease-in-out infinite}
+@keyframes au-carpet-wave{0%,100%{transform:translateY(0) skewX(0) scaleY(1)}25%{transform:translateY(-6px) skewX(-3deg) scaleY(1.04)}50%{transform:translateY(-12px) skewX(0) scaleY(.96)}75%{transform:translateY(-6px) skewX(3deg) scaleY(1.04)}}
+.au-wind{position:absolute;right:92%;top:30%;width:60%;height:40%;background:repeating-linear-gradient(90deg,transparent 0 14px,#2dd4bf55 14px 40px,transparent 40px 60px);-webkit-mask:linear-gradient(90deg,transparent,#000);mask:linear-gradient(90deg,transparent,#000);filter:blur(1px);opacity:.6;border-radius:50%;animation:au-wind 1.6s linear infinite;pointer-events:none}
+@keyframes au-wind{to{background-position:-60px 0}}
+html:not(.au-ready) :is(.au-carpet-wave,.au-wind){animation-play-state:paused}

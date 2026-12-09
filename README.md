@@ -64,6 +64,7 @@ Browsers do not allow `<use href>` across origins. Inline `sprite.svg` once at t
 - Buttons: `.au-btn` (tent peak), `.au-btn--ghost` (+ `.is-light` on light backgrounds), `.au-btn--sm`.
 - Forms: `.au-form > .au-field` (label + input/textarea), honeypot `.au-hp`, `.au-status.is-ok|is-err`.
 - Footer: `.au-footer > .au-band`, `.au-foot-grid`, `.au-more` ("More from Aladdin"), `.au-built`.
+- Carpet: `<div class="au-carpet-wrap"><i class="au-wind"></i><svg class="au-carpet au-carpet-wave" viewBox="0 0 200 60"><use href="#carpet"/></svg></div>` (wave float, glow, wind trail).
 - Motion: add `data-m="smoke|carpet|summon"` to any element; cards, section titles and forms get it automatically. `window.auBurst(x, y, n, spread)` fires a sparkle burst.
 
 ## Migration notes (not done yet; steps only)

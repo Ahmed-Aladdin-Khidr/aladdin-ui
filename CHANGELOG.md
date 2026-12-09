@@ -16,3 +16,6 @@
 
 ## 1.0.4 (2026-12-09)
 - Footer links inside text are underlined (Lighthouse link-in-text-block).
+
+## 1.1.0 (2026-12-09)
+- Magic carpet component from Aladdin Secure: .au-carpet-wrap > svg.au-carpet.au-carpet-wave (use #carpet) + .au-wind trail.
