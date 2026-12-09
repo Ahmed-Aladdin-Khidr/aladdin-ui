@@ -1,6 +1,6 @@
 {
   "name": "aladdin-ui",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Shared Aladdin design system for every aladdinpop.com site: tokens, components, motion, sprites, fonts.",
   "license": "MIT",
   "files": ["v1"],
@@ -11,5 +11,5 @@
     "./sprite.svg": "./v1/sprite.svg"
   },
   "repository": "github:Ahmed-Aladdin-Khidr/aladdin-ui",
-  "scripts": { "deploy": "npx wrangler pages deploy . --project-name aladdin-ui --branch main" }
+  "scripts": { "build": "bash build.sh", "deploy": "bash build.sh && npx wrangler pages deploy public_dist --project-name aladdin-ui --branch main" }
 }

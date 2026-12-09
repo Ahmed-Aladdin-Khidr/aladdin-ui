@@ -43,6 +43,14 @@
         }
         io.observe(el);
       });
+      // fast scrolls (or jumps) can skip IO callbacks: reveal anything already passed
+      var pend = 0;
+      w.addEventListener('scroll', function () {
+        if (pend) return; pend = requestAnimationFrame(function () {
+          pend = 0; var vh = w.innerHeight;
+          els.forEach(function (el) { if (!el.classList.contains('m-in') && el.getBoundingClientRect().top < vh) { el.classList.add('m-in'); io.unobserve(el); } });
+        });
+      }, { passive: true });
     } else els.forEach(function (el) { el.classList.add('m-in'); });
 
     if (!fine) return;
