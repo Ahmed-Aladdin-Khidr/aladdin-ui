@@ -86,3 +86,9 @@ Browsers do not allow `<use href>` across origins. Inline `sprite.svg` once at t
 
 ## License
 Code MIT. Fonts: SIL Open Font License (see `v1/fonts/OFL-*.txt`).
+
+## Shared contact/discovery dock (v1.2)
+
+Load tokens.css, contact-dock.css and contact-dock.js. Use .au-contact-dock containing an aria-expanded .au-contact-toggle, hidden .au-contact-panel, .au-contact-close, and an optional .au-contact-form with name/email/message/website/site fields and .au-contact-status role=status. The panel is nonmodal: other site controls stay available. It floats on desktop and joins normal page flow on mobile; it does not cover booking forms or keyboards. Escape/close restores focus, touch targets are >=44px, and reduced motion is respected.
+
+The browser sends real enquiries only to the existing contact.aladdinpop.com endpoint. Brevo credentials stay in that Worker. Leads are retained there without an expiry, with truthful queued-versus-notified wording. No email/name/message enters analytics; generate_lead denotes a real saved project enquiry. window.AladdinContact.send supports an explicitly opted-in enquiry from another form without coupling that form to contact delivery.

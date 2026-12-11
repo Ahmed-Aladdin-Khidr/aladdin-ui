@@ -1,0 +1,22 @@
+name: Shared UI CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    name: Shared UI checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Shared JavaScript syntax
+        run: node --check v1/contact-dock.js && node --check v1/motion.js
+      - name: Build complete versioned assets
+        run: bash build.sh
+      - name: Preserve built component
+        uses: actions/upload-artifact@v4
+        with: { name: aladdin-ui, path: public_dist/ }

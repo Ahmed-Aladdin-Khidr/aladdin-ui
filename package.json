@@ -1,15 +1,22 @@
 {
   "name": "aladdin-ui",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Shared Aladdin design system for every aladdinpop.com site: tokens, components, motion, sprites, fonts.",
   "license": "MIT",
-  "files": ["v1"],
+  "files": [
+    "v1"
+  ],
   "exports": {
     "./tokens.css": "./v1/tokens.css",
     "./components.css": "./v1/components.css",
     "./motion.js": "./v1/motion.js",
-    "./sprite.svg": "./v1/sprite.svg"
+    "./sprite.svg": "./v1/sprite.svg",
+    "./contact-dock.css": "./v1/contact-dock.css",
+    "./contact-dock.js": "./v1/contact-dock.js"
   },
   "repository": "github:Ahmed-Aladdin-Khidr/aladdin-ui",
-  "scripts": { "build": "bash build.sh", "deploy": "bash build.sh && npx wrangler pages deploy public_dist --project-name aladdin-ui --branch main" }
+  "scripts": {
+    "build": "bash build.sh",
+    "deploy": "bash build.sh && npx wrangler pages deploy public_dist --project-name aladdin-ui --branch main"
+  }
 }
