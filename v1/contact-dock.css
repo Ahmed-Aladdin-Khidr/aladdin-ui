@@ -1,0 +1,25 @@
+/* Shared nonmodal contact/discovery component. Needs aladdin-ui tokens; no global reset. */
+.au-contact-dock{font:400 15px/1.6 var(--au-sans,system-ui);position:fixed;right:20px;bottom:20px;z-index:90;max-width:calc(100vw - 32px);color:var(--au-on-dark,#e6e3f7)}
+.au-contact-dock [hidden]{display:none!important}
+.au-contact-toggle,.au-contact-close,.au-contact-send{min-height:44px;min-width:44px;cursor:pointer;font:600 14px/1.4 var(--au-sans,system-ui);border:1px solid var(--au-gold,#e7b54a);border-radius:999px;padding:11px 18px;background:var(--au-night,#0b0b2b);color:var(--au-gold-2,#f6d58a)}
+.au-contact-toggle{box-shadow:0 6px 22px #0b0b2b33;font-family:inherit}
+.au-contact-panel{position:absolute;right:0;bottom:58px;width:min(390px,calc(100vw - 32px));max-height:min(680px,75dvh);overflow:auto;overscroll-behavior:contain;padding:24px;border-radius:20px;border:1px solid #e7b54a66;background:radial-gradient(ellipse at 90% 0,#2dd4bf22,transparent 55%),var(--au-girih),linear-gradient(145deg,var(--au-indigo,#1b1b4d),var(--au-night,#0b0b2b));box-shadow:0 14px 50px #0b0b2b55}
+.au-contact-panel h2{font:700 22px/1.3 var(--au-display,Georgia);color:var(--au-gold-2,#f6d58a);margin:8px 0}
+.au-contact-panel p{margin:10px 0;font-size:14px;color:var(--au-on-dark,#e6e3f7)}
+.au-contact-close{float:right;padding:4px 10px;border-color:#e7b54a66;font-size:20px;line-height:1}
+.au-contact-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.au-contact-links a{color:var(--au-gold-2,#f6d58a);padding:9px 0;margin-right:8px;min-height:44px;display:inline-flex;align-items:center;font-size:14px}
+.au-contact-form{display:grid;gap:12px;margin-top:16px}
+.au-contact-form label{display:grid;gap:5px;color:var(--au-on-dark,#e6e3f7);font-weight:600;font-size:14px}
+.au-contact-form input,.au-contact-form textarea{box-sizing:border-box;width:100%;padding:11px 12px;font:400 16px/1.5 system-ui;color:var(--au-ink,#1c1a3a);background:#fffdf7;border:1px solid #e8dcc0;border-radius:10px}
+.au-contact-form textarea{min-height:96px;resize:vertical}
+.au-contact-form .au-contact-hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.au-contact-panel :focus-visible{outline:3px solid var(--au-teal,#2dd4bf);outline-offset:3px}
+.au-contact-panel .au-contact-privacy{font-size:12px;color:var(--au-on-dark-2,#cfcbe8)}
+.au-contact-send{background:var(--au-gold-2,#f6d58a);color:var(--au-night,#0b0b2b);font-family:inherit}
+.au-contact-send:disabled{opacity:.65;cursor:wait}
+.au-contact-status{font-weight:600}
+@media(max-width:900px){.au-contact-dock{position:relative;inset:auto;margin:24px auto;width:calc(100% - 48px);max-width:520px}.au-contact-toggle{width:100%}.au-contact-panel{position:relative;bottom:auto;right:auto;width:100%;max-height:none;margin-top:12px;box-shadow:none}.au-contact-dock.au-contact-input-outside{display:none}}
+@media(prefers-reduced-motion:reduce){.au-contact-dock *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+.au-contact-dock.au-contact-inline{position:relative;inset:auto;margin:24px auto;width:calc(100% - 48px);max-width:520px}.au-contact-inline .au-contact-toggle{width:100%}.au-contact-inline .au-contact-panel{position:relative;bottom:auto;right:auto;width:100%;max-height:none;margin-top:12px;box-shadow:none}
