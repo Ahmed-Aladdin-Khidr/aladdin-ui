@@ -1,3 +1,4 @@
+.au-contact-dock,.au-contact-dock *,.au-contact-dock *::before,.au-contact-dock *::after{box-sizing:border-box}
 /* Shared nonmodal contact/discovery component. Needs aladdin-ui tokens; no global reset. */
 .au-contact-dock{font:400 15px/1.6 var(--au-sans,system-ui);position:fixed;right:20px;bottom:20px;z-index:90;max-width:calc(100vw - 32px);color:var(--au-on-dark,#e6e3f7)}
 .au-contact-dock [hidden]{display:none!important}

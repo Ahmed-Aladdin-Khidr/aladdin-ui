@@ -6,8 +6,8 @@
   const body={name:String(input.name||'').trim(),email:String(input.email||'').trim(),message:String(input.message||'').trim(),website:String(input.website||''),site:String(input.site||location.hostname),page:location.pathname};
   if(!body.name||!/^\S+@\S+\.\S+$/.test(body.email)||body.message.length<5)throw Error('Please add your name, email and a short message.');
   for(const [k,v]of new URLSearchParams(location.search))if(/^utm_(source|medium|campaign|content|term)$/.test(k))body[k]=v.slice(0,80);
-  const response=await fetch(endpoint,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
-  const data=await response.json().catch(()=>({}));if(!response.ok||!data.ok)throw Error(data.error||'Your enquiry could not be saved. Please try again.');
+  const response=await fetch(endpoint,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});
+  const data=await response.json().catch(()=>({}));if(!response.ok||!data.ok)throw Error(data.error||'We could not confirm your enquiry. Please try again or contact Ahmed directly.');
   track('generate_lead',{lead_type:'project_enquiry',source:body.site});return data;
  }
  window.AladdinContact={send};
