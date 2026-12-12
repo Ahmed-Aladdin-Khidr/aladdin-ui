@@ -22,3 +22,7 @@
 
 ## 1.1.1 (2026-12-09)
 - Carpet: glow/shadow as a gradient layer instead of filters (paint cost, Lighthouse TBT).
+
+##1.2.1 —12December2026
+
+Optional framework message adapter for contact delivery, with English fallback. Localized bounded feedback replaces raw provider/network errors. Contact transport omits cookies/referrers and rejects redirects; endpoint/retention/Brevo configuration is unchanged. Pending duplicate submits are ignored and tracker failures cannot reverse saved delivery. Adds synthetic delivery/privacy/localization regression checks to CI.
