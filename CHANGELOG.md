@@ -26,3 +26,6 @@
 ##1.2.1 —12December2026
 
 Optional framework message adapter for contact delivery, with English fallback. Localized bounded feedback replaces raw provider/network errors. Contact transport omits cookies/referrers and rejects redirects; endpoint/retention/Brevo configuration is unchanged. Pending duplicate submits are ignored and tracker failures cannot reverse saved delivery. Adds synthetic delivery/privacy/localization regression checks to CI.
+
+## 1.2.2 (2026-12-18)
+- Carpet: motifs are 30% smaller and centred in the inner gold border, so no star touches or crosses the outline.
